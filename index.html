@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XML PDA Validator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>XML PDA Validator</h1>
+        <p>XML Tag Matching Using Pushdown Automata</p>
+        <span class="subtitle">Theory of Computation | BCS503</span>
+    </header>
+
+    <main class="container">
+
+        <section class="editor-section">
+            <div class="section-heading">
+                <h2>XML Input Editor</h2>
+                <span class="tag">PDA Based Validation</span>
+            </div>
+
+            <textarea id="xmlInput" spellcheck="false"
+                placeholder="Enter your XML code here..."><college>
+    <student>
+        <name>Manasa</name>
+        <department>CSE</department>
+    </student>
+</college></textarea>
+
+            <div class="button-group">
+                <button id="validateBtn">Validate XML</button>
+                <button id="stepBtn" class="secondary">Step by Step</button>
+                <button id="clearBtn" class="danger">Clear</button>
+            </div>
+
+            <div class="samples">
+                <label for="sampleSelect">Try sample input:</label>
+                <select id="sampleSelect">
+                    <option value="">Select a test case</option>
+                    <option value="valid">Valid XML</option>
+                    <option value="mismatch">Mismatched Tags</option>
+                    <option value="missing">Missing Closing Tag</option>
+                    <option value="selfclosing">Self-closing Tags</option>
+                    <option value="multiple">Multiple Root Elements</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="result-section">
+            <h2>Validation Result</h2>
+            <div id="result" class="result-box">
+                Enter XML code and click Validate XML.
+            </div>
+        </section>
+
+        <section class="visualization-section">
+            <h2>PDA Stack Visualization</h2>
+            <p class="description">
+                Observe how the PDA pushes opening tags and pops matching
+                closing tags from its stack.
+            </p>
+
+            <div class="stack-area">
+                <div class="stack-container">
+                    <div class="stack-title">STACK (LIFO)</div>
+                    <div id="stackDisplay" class="stack-display">
+                        <div class="empty-stack">Stack is empty</div>
+                    </div>
+                </div>
+
+                <div class="stack-info">
+                    <p><strong>Current Operation:</strong></p>
+                    <div id="currentOperation">Waiting for input...</div>
+                    <p><strong>Input Symbol:</strong></p>
+                    <div id="currentSymbol">-</div>
+                </div>
+            </div>
+
+            <div class="step-controls">
+                <button id="nextBtn" class="secondary" disabled>
+                    Next Step →
+                </button>
+                <span id="stepCounter">Step: 0 / 0</span>
+            </div>
+
+            <div id="stepDetails" class="step-details">
+                PDA execution steps will appear here.
+            </div>
+        </section>
+
+        <section class="theory-section">
+            <h2>Understanding the PDA</h2>
+
+            <div class="theory-grid">
+                <div class="theory-card">
+                    <h3>Push</h3>
+                    <p>Opening XML tags are pushed onto the stack.</p>
+                </div>
+
+                <div class="theory-card">
+                    <h3>Pop</h3>
+                    <p>Matching closing tags remove the top element.</p>
+                </div>
+
+                <div class="theory-card">
+                    <h3>Accept</h3>
+                    <p>Accept when all tags match and the stack is empty.</p>
+                </div>
+
+                <div class="theory-card">
+                    <h3>Reject</h3>
+                    <p>Reject mismatched, missing or incorrectly nested tags.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>XML Tag Matching Using Pushdown Automata | BCS503</p>
+        <p>Theory of Computation Assignment 2</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
